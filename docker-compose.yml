@@ -1,0 +1,18 @@
+services:
+  node-server:
+    build: ./node-server
+
+  python-server:
+    build: ./python-server
+
+  springboot-server:
+    build: ./springboot-server
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - node-server
+      - python-server
+      - springboot-server
